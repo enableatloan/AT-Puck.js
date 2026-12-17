@@ -1,0 +1,9 @@
+var kb = require("ble_hid_keyboard");
+NRF.setServices(undefined, { hid : kb.report });
+
+digitalWrite(D2,1);
+pinMode(D1, "input_pulldown");
+setWatch(function() {
+  digitalPulse(LED2, 1, 50);
+  kb.tap(kb.KEY.DOWN, 0);
+}, D1, { repeat: true, debounce : 50, edge: "rising" });
